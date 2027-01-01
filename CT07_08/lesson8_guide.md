@@ -1,164 +1,158 @@
-# Lesson 8 - String splitting, list joining, and
-#            finding substring
+# Lesson 8 - Input Validation
+
+Note: use made-up names, numbers and passwords in this lesson. Never
+type your real ones.
 
 ## Recap 1: List Manipulation
-Given 3 lists, merge them into a single list, remove
-duplicates, and then split the list into 2 halves,
-ensuring both halves are sorted.
+You have a list of student index numbers who attended the Math
+Enrichment class. Some students were recorded more than once by
+mistake. Clean the list so that each student appears only once.
 
-list1 = [3, 2, 1]
-list2 = [6, 5, 5]
-list3 = [9, 8, 7]
+student_indexes = [1042, 1099, 1031, 1120, 1075, 1042, 1108,
+                   1019, 1063, 1099, 1156, 1027, 1084, 1111,
+                   1031, 1143, 1055, 1108, 1070, 1132, 1055,
+                   1168, 1020, 1084, 1175]
 
-1. Merge the 3 lists and remove duplicates.
-2. Sort the resulting list.
-3. Split the list into 2 sorted halves.
-4. Print the halves.
-5. 
----------------------------------------------------------------
-
-## Task 1: Password Validation
-
-A website requires all password to:
-1. Be at least 8 characters long
-2. Contain an upper and lower case
-3. Contain a number
-4. No other characters except alphabets or numbers
-
-Task:
-Write a program that will ask the user for a password, and
-check if the password fits all criteria
-
-You may use some of the following passwords to test your
-program:
-1. PassW0rd
-2. H3ll0W0r1d
-3. BestF00d
-4. pa55Me
+1. Create a cleaned list where each student appears once.
+2. Sort the cleaned list in ascending order.
+3. Print the final list.
+4. Print how many duplicates were removed.
+5. Print how many students attended the class.
 
 ---------------------------------------------------------------
 
-## Task 2: Mocking Text Generator
+## Task 1: Data Format Check
+For each part, keep asking until the input is valid.
 
-Create a program that will turn regular sentences into a
-"SpongeBob Mocking" meme.
+**Task 1a**:
+Ask the user for their first name.
+A valid name contains letters only.
 
-For example, the program will turn "Hello my name is James"
-into "HeLlO mY nAmE iS jAmEs"
+**Task 1b**:
+Ask the user for their age.
+A valid age contains digits only.
+
+**Task 1c**:
+Ask the user for a username.
+A valid username contains only letters and numbers. It has no
+special characters.
+
+---------------------------------------------------------------
+
+## Task 2: Length Check
+Use a while loop for each part.
+
+**Task 2a**:
+Ask the user for their phone number until it is valid.
+A valid phone number has exactly 8 digits and nothing else.
+
+**Task 2b**:
+Ask the user for a username until it is valid.
+A valid username is 5 to 18 characters long.
+
+---------------------------------------------------------------
+
+## Task 3: Range Check
+Use a while loop for each part.
+
+**Task 3a**:
+Ask the user for their birth year until it is valid.
+A valid year is between 1900 and the current year.
+
+**Task 3b**:
+Ask the user for a volume setting until it is valid.
+A valid volume is a number between 0 and 100.
+
+Hint: use .isdigit() to check the input first. Then change it to a
+number using int().
+
+---------------------------------------------------------------
+
+## Task 4: Mocking Text Generator
+Create a program that turns a sentence into text with capital and
+small letters taking turns. Spaces do not use up a turn.
+
+For example, "Hello my name is James" becomes
+"HeLlO mY nAmE iS jAmEs"
 
 1. Using 'input()', ask the user for a sentence
-2. Use loops to iterate through each letter of the sentence
+2. Use a loop to go through each letter of the sentence
 3. Alternate between '.upper()' and '.lower()' for each letter
 4. Print the result
 
 ---------------------------------------------------------------
 
-## Task 3: Splitting a Sentence into Words (.split())
-**Task 3a**:
-Write a program to split the following string into a list of
-words using space as the delimiter:
+## Task 5: Slice String
 
-Example:
-Input:
-"Computers empower our modern world with their digital brains."
+word = "SINGAPORE"
 
-Output:
-['Computers',
- 'empower',
- 'our',
- 'modern',
- 'world',
- 'with',
- 'their',
- 'digital',
- 'brains.']
+Slice the string and print these words:
+1. SING
+2. GAP
+3. PORE
+4. SNAOE
 
-**Task 3b**:
-Write a program to split the following string into a list of
-words using a comma (,) as the delimiter:
-
-"Computers,empower,our,modern,world,with,their,digital,brains"
-
-Example:
-Input: "Computers,empower,our,modern,world,with,their,digital,brains"
-Output: ['Computers',
-         'empower',
-         'our',
-         'modern',
-         'world',
-         'with',
-         'their',
-         'digital',
-         'brains.']
+Hint: word 4 needs a slice with a step.
 
 ---------------------------------------------------------------
 
-## Task 4: Joining Words into a Sentence (.join())
-**Task 4a**:
-Given the following list of words, write a program to join
-these words into a single string, separated by spaces:
+## Task 6: Palindrome
+A palindrome reads the same backwards and forwards.
 
-['Computers', 'empower', 'our', 'modern', 'world', 'with', 'their', 'digital', 'brains.']
+Ask the user for a word and check if it is a palindrome. Keep asking
+for words until the user types "end".
 
-Example:
-Input: ['Computers', 'empower', 'our', 'modern', 'world', 'with', 'their', 'digital', 'brains.']
-Output: "Computers empower our modern world with their digital brains."
-
-**Task 4b**:
-Given the following list of words, write a program to join
-these words into a single string, separated by commas:
-
-['Computers', 'empower', 'our', 'modern', 'world', 'with', 'their', 'digital', 'brains.']
-
-Example:
-Input: ['Computers', 'empower', 'our', 'modern', 'world', 'with', 'their', 'digital', 'brains.']
-Output: "Computers,empower,our,modern,world,with,their,digital,brains"
+You can try these words:
+civic, kayak, level, madam, radar, refer, rotator, tenet, racecar,
+deified, stats, wow
 
 ---------------------------------------------------------------
 
-## Task 5: Reversing Words in a Sentence
-Create a program that takes the sentence "Hello World",
-reverses each word, and then joins them back into a sentence.
+## Task 7: Presence and Existence Checks
+You are hosting a birthday party and have invited your friends.
 
-1. Split the sentence "Hello World" into a list of words using
-   space as the delimiter
-2. Go through the list and reverse each word
-3. Using space as the separator, join the list of reversed
-   words back into a string
-4. Print the reversed string
+friends = ["Alice", "Bob", "Carl", "Dylan"]
 
-Example:
-Sentence = "Hello World"
-Output: 'olleH dlroW'
+Write a program that asks for the visitor's name and checks:
+1. if a name was entered (presence check)
+2. if the name is in your friends list (existence check)
+
+If no name was entered, ask again.
+If the name is in the list, welcome the visitor. Else, tell them they
+cannot enter.
 
 ---------------------------------------------------------------
 
-## Task 6: Checking if a Word is a Palindrome
-Write a program to check if the word "radar" is a palindrome.
-A word is a palindrome if it reads the same backward as forward.
+## Task 8: Format Check
+Ask the user for a made-up NRIC, like S1234567A, and check its format.
 
-Example:
-Input: "radar"
-Output: True
+A valid NRIC must:
+1. be 9 characters long
+2. start with S, T, F, G or M
+3. have 7 digits in the middle
+4. end with a capital letter
 
----------------------------------------------------------------
+Print whether the NRIC is valid.
 
-## Task 7: Checking user input for Palindrome
-Create a while loop that will endlessly ask user for a word and
-check if the word is a Palindrome.
-
-The while loop will end when user says "end"
+Hint: check the length first.
 
 ---------------------------------------------------------------
 
-## Task 8: Checking user input for presence of Palindrome
-Create a program that will check if a palindrome exists in a
-sentence.
+## Task 9: Password Validation
+A website requires all passwords to:
+1. Be at least 8 characters long
+2. Contain an upper case and a lower case letter
+3. Contain a number
+4. Have no other characters except letters and numbers
 
-### Example:
-Input:
-Enter a sentence: <<"This is a sentence, check for palindrome">>
+Write a program that asks the user for a made-up password, and checks
+if it fits all the rules.
 
-Output:
-1 palindrome detected:
-a
+Hint: create a variable for each rule and set it to False. Change it
+to True when the password passes that rule.
+
+You may use these passwords to test your program:
+1. PassW0rd
+2. H3ll0W0r1d
+3. BestF00d
+4. pa55Me

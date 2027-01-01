@@ -1,16 +1,38 @@
 {
-    "image": "mcr.microsoft.com/devcontainers/python:3.9",
+    "name": "PythonThinker",
+    "image": "mcr.microsoft.com/devcontainers/python:3.11",
+    "features": {
+        "ghcr.io/devcontainers/features/desktop-lite:1": {
+            "password": "noPassword",
+            "noVncVersion": "1.6.0",
+            "webPort": "6080",
+            "vncPort": "5901"
+        }
+    },
+    "postCreateCommand": "echo '{\"autoconnect\":\"true\",\"resize\":\"scale\"}' | sudo tee /usr/local/novnc/noVNC-1.6.0/mandatory.json; sudo apt-get update; sudo apt-get install -y python3-tk",
+    "containerEnv": {
+        "VNC_RESOLUTION": "1440x960"
+    },
+    "forwardPorts": [6080],
+    "portsAttributes": {
+        "6080": {
+            "label": "Turtle window (open this one)"
+        },
+        "5901": {
+            "label": "Do not open",
+            "onAutoForward": "ignore"
+        }
+    },
     "customizations": {
         "vscode": {
             "extensions": [
                 "ms-python.python",
-                "ms-vsliveshare.vsliveshare",
+                "ms-vsliveshare.vsliveshare"
             ],
             "settings": {
-                "editor.fontSize": 16 //big
+                "editor.fontSize": 16,
+                "python.defaultInterpreterPath": "/usr/local/bin/python"
             }
         }
-    },
-    "postCreateCommand": "pip install -r requirements.txt && python -m ipykernel install --user --name devcontainer_kernel --display-name 'Python (Dev Container)'",
-    "forwardPorts": []
+    }
 }
